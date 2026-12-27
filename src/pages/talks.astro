@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import Entry from '../components/Entry.astro';
+import Copy from '../components/Copy.astro';
+import {profile,speakerBio} from '../data/profile';
+---
+<Layout title="Talks" description="Selected keynotes, invited lectures and conference presentations by Matthieu Foll. Video, short biography, portrait and contact for seminar organisers.">
+  <header class="intro">
+    <h1>Talks</h1>
+    <div class="links">
+      <a href="#speaking">Bio &amp; portrait</a>
+      <a href={'mailto:'+profile.email}>Speaking enquiries <Arrow up/></a>
+    </div>
+  </header>
+  <section class="split strip">
+    <h2>Keynotes</h2>
+    <ol class="records">
+      <Entry title="Understanding cancer evolution through multi-omics genotype-phenotype tumour maps" period="2025">
+        <p>Associazione Genetica Italiana Congress, Bari, Italy</p>
+      </Entry>
+      <Entry title="Understanding cancer biology through multi-omics genotype-phenotype tumour maps" period="2024">
+        <p>BioSyl Computational Biology of Cancer, Grenoble, France</p>
+      </Entry>
+    </ol>
+  </section>
+  <section class="split strip">
+    <h2>Invited talks</h2>
+    <ol class="records">
+      <Entry title="Reconciling molecular and morphological lung NET classifications using AI" period="2025">
+        <p>European Neuroendocrine Tumor Society Annual Conference, Kraków, Poland</p>
+      </Entry>
+      <Entry title="Understanding cancer biology through multi-omics genotype-phenotype tumour maps: applications in rare cancers" period="2023">
+        <p>EMBL Cancer Genomics, Heidelberg, Germany</p>
+      </Entry>
+      <Entry title="Multi-omics characterization of rare heterogeneous tumors" period="2023">
+        <p>ISMB/ECCB, Lyon, France</p>
+        <div class="links"><a href="https://youtu.be/BoeBCkxckLw">Watch the talk <Arrow up/></a></div>
+      </Entry>
+      <Entry title="Molecular features of lung neuroendocrine tumors" period="2023">
+        <p>European Association of Nuclear Medicine Annual Congress, Barcelona, Spain</p>
+      </Entry>
+      <Entry title="Biocomputational approaches for the study of rare endocrine cancers" period="2023">
+        <p>European Congress of Endocrinology, Istanbul, Türkiye</p>
+      </Entry>
+      <Entry title="Multi-omics characterization of heterogeneous tumors" period="2022">
+        <p>European Meeting on Molecular Diagnostics, Noordwijk, Netherlands</p>
+      </Entry>
+    </ol>
+  </section>
+  <section class="split strip">
+    <h2>Conference presentations</h2>
+    <ol class="records">
+      <Entry title="The Rare Cancers EPIC database: a gateway to rare cancer epidemiological research" period="2024">
+        <p>ESMO Sarcoma and Rare Cancers Congress, Lugano, Switzerland</p>
+        <div class="links"><a href="https://doi.org/10.1016/j.esmoop.2024.102440">Conference abstract <Arrow up/></a></div>
+      </Entry>
+      <Entry title="Malignant pleural mesothelioma: from inter- to intra-tumor heterogeneity" period="2023">
+        <p>Young Investigator Award, International Mesothelioma Interest Group, Lille, France</p>
+      </Entry>
+      <Entry title="The lungNENomics Project: a Comprehensive Multidisciplinary Characterisation of Pulmonary Carcinoids" period="2023">
+        <p>European Neuroendocrine Tumor Society Annual Conference, Vienna, Austria</p>
+      </Entry>
+    </ol>
+  </section>
+  <section id="speaking" class="split strip">
+    <h2>For seminar organisers</h2>
+    <div>
+      <p>{speakerBio}</p>
+      <div class="links"><Copy label="Copy short bio" value={speakerBio}/><a href="/images/matthieu-foll.jpg" download="Matthieu-Foll.jpg">Download portrait (JPG)</a></div>
+      <div class="links"><a href={'mailto:'+profile.email}>{profile.email}</a><Copy label="Copy email" value={profile.email}/></div>
+    </div>
+  </section>
+</Layout>
+<style>
+  .records .links { margin-top:.55rem }
+  .records h3 { font-weight:580 }
+</style>

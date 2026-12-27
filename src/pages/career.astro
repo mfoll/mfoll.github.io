@@ -1,0 +1,157 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import Entry from '../components/Entry.astro';
+import {profile} from '../data/profile';
+import {doi, paperUrl} from '../data/links';
+---
+<Layout title="Career" description="Matthieu Foll’s appointments, scientific leadership at IARC, grants, awards, doctoral supervision and education in Grenoble, Bern, Lausanne and Lyon.">
+  <header class="intro">
+    <h1>Career</h1>
+    <div class="overview">
+      <div>
+        <p>I spent a decade working in population genetics in Grenoble, Bern and Lausanne. I developed statistical methods to distinguish the effects of natural selection from those of population history.</p>
+        <p>I joined IARC in Lyon in 2014. A year later, Lynnette Fernandez-Cuesta and I founded Rare Cancers Genomics. I became a Team Leader in 2021 and now co-lead Computational Cancer Genomics. Alongside my research on the classification of thoracic tumours, I coordinate bioinformatics across the Agency.</p>
+      </div>
+      <div class="links">
+        <a href={profile.cv}>Full CV (PDF) <Arrow up/></a>
+        <a href={profile.shortCV}>One-page CV (PDF) <Arrow up/></a>
+      </div>
+    </div>
+    <nav class="links" aria-label="Career sections">
+      <a href="#positions">Appointments</a><a href="#leadership">Leadership</a><a href="#recognition">Recognition</a><a href="#funding">Grants</a><a href="#service">Scientific service</a><a href="#teaching">Teaching</a><a href="#education">Education</a>
+    </nav>
+  </header>
+  <section class="split strip" id="positions">
+    <div>
+      <h2>Appointments</h2>
+      <div class="links">
+        <a href={profile.team}>CCG website <Arrow up/></a>
+        <a href={profile.iarcTeam}>CCG at IARC <Arrow up/></a>
+      </div>
+    </div>
+    <ol class="records">
+      <Entry title="Team Leader" period="2021–present">
+        <p>Genomic Epidemiology Branch, <a href={profile.iarc}>International Agency for Research on Cancer</a> (IARC), Lyon, France</p>
+        <p class="detail">Since July 2026, I’ve co-led the Computational Cancer Genomics (CCG) team with Lynnette Fernandez-Cuesta and Nicolas Alcala. I lead the development of computational pathology methods and the analysis of genomic data from small-cell lung cancers. Lynnette and I jointly lead studies applying AI to whole-slide images.</p>
+      </Entry>
+      <Entry title="Scientist" period="2014–2020">
+        <p>International Agency for Research on Cancer, Lyon, France</p>
+        <p class="detail">I set up IARC’s <a href="/resources/#software">cancer genomics pipelines</a> and led the development of <a href="/resources/#needlestack">Needlestack</a>. Our work on rare thoracic tumours focused on pleural mesothelioma and lung neuroendocrine tumours.</p>
+      </Entry>
+      <Entry title="Staff Research Scientist" period="2012–2014"><p>École polytechnique fédérale de Lausanne (EPFL), Switzerland</p></Entry>
+      <Entry title="Postdoctoral Researcher" period="2007–2012"><p>Institute of Ecology and Evolution, University of Bern, Switzerland</p></Entry>
+    </ol>
+  </section>
+  <section class="split strip" id="leadership">
+    <h2>Leadership at IARC</h2>
+    <ul class="records">
+      <Entry title="Bioinformatics and data science">
+        <p>Since 2022, I’ve represented bioinformatics as a co-chair of IARC’s Data Science Steering Committee, formerly known as C3B. In 2026, I co-led the Agency’s review of IT systems and services.</p>
+      </Entry>
+      <Entry title="Scientific computing">
+        <p>I helped build IARC’s Scientific IT Platform and co-led the work to open it to external collaborators. By 2025, <a href="https://events.iarc.who.int/event/136/attachments/286/2171/GC68_3_Director_Report.pdf#page=40">more than 100 scientists outside IARC</a> could access research data remotely.</p>
+      </Entry>
+      <Entry title="Open science">
+        <p>I led the working group that wrote the <a href={profile.openScience}>IARC/WHO Vision for Open Science</a> and presented our report to the <a href="https://events.iarc.who.int/event/69/attachments/170/1291/SC60_9_Report.pdf">Scientific Council</a> in February 2024.</p>
+      </Entry>
+    </ul>
+  </section>
+  <section class="split strip" id="recognition">
+    <h2>Awards &amp; recognition</h2>
+    <ul class="records">
+      <Entry title="Young Investigator Award" period="2023">
+        <p>International Mesothelioma Interest Group, Lille, France</p>
+        <p class="detail">For work on heterogeneity within and between pleural mesotheliomas.</p>
+      </Entry>
+      <Entry title="Citation impact in oncology" period="2026">
+        <p>The <a href="https://doi.org/10.17632/btchxktzyw.9">Elsevier–Stanford single-year analysis</a> placed me in the top 2% of researchers in Oncology &amp; Carcinogenesis for citations received in 2025, using the composite score excluding self-citations.</p>
+      </Entry>
+    </ul>
+  </section>
+  <section class="split strip" id="funding">
+    <div><h2>Selected grants</h2><a class="go" href={profile.orcid}>Funding on ORCID <Arrow up/></a></div>
+    <div class="grants">
+      <h3>As principal investigator</h3>
+      <ul class="records">
+        <Entry nested title="Histopathological and molecular classification of lung carcinoids" period="2023–2025" href="https://netrf.org/research/reconciling-lung-carcinoids-histopathological-and-molecular-classifications/">
+          <p>Investigator Award, Neuroendocrine Tumor Research Foundation <span class="amount">· US$270,000</span></p>
+        </Entry>
+        <Entry nested title="Single-cell analysis of heterogeneity in pleural mesothelioma" period="2022–2024">
+          <p>Concept Award, US Department of Defense <span class="amount">· US$100,000</span></p>
+          <p class="detail">Lynnette Fernandez-Cuesta was co-principal investigator.</p>
+        </Entry>
+      </ul>
+      <h3>Collaborative grants</h3>
+      <ul class="records">
+        <Entry nested title="Cell states in supra-carcinoids" period="2026–2030" href="https://netrf.org/research/characterization-of-supra-carcinoids-cell-states-to-inform-interception-strategies/">
+          <p>Accelerator Award, Neuroendocrine Tumor Research Foundation <span class="amount">· US$798,074</span></p>
+          <p class="detail">Lynnette Fernandez-Cuesta leads the project. I’m a co-investigator and co-lead the work at CCG.</p>
+        </Entry>
+        <Entry nested title="Origins of high-grade lung neuroendocrine neoplasms" period="2026–2028">
+          <p>Project Grant, Worldwide Cancer Research <span class="amount">· £274,736</span></p>
+          <p class="detail">I’m a co-applicant and co-principal investigator at IARC on this grant led by Lynnette Fernandez-Cuesta.</p>
+        </Entry>
+        <Entry nested title="Ecology and evolution of pleural mesothelioma" period="2024–2027" href="https://www.worldwidecancerresearch.org/research-projects/discovering-if-mesothelioma-cells-compete-or-cooperate/">
+          <p>Worldwide Cancer Research <span class="amount">· £252,246</span></p>
+          <p class="detail">I’m a co-investigator on Nicolas Alcala’s project.</p>
+        </Entry>
+      </ul>
+    </div>
+  </section>
+  <section class="split strip" id="service">
+    <h2>Scientific service</h2>
+    <ul class="records">
+      <Entry title="Member, Computational Pathology Subcommittee" period="2024–present">
+        <p><a href="https://tumourclassification.iarc.who.int/"><i>WHO Classification of Tumours</i></a>, sixth edition</p>
+      </Entry>
+      <Entry title="Chair, Health Technologies Pillar" period="2021–present">
+        <p>Scientific Steering Committee, <a href="https://www.canceropole-clara.com/">Cancéropôle Lyon Auvergne Rhône-Alpes</a></p>
+      </Entry>
+      <Entry title="Co-lead, Rare Cancers Working Group" period="2022–2024" href="https://rarecancersgenomics.com/2022/02/01/the-proposed-rare-cancers-epic-working-group-led-by-lynnette-fernandez-cuesta-and-matthieu-foll-has-been-approved-by-the-epic-steering-committee/">
+        <p>European Prospective Investigation into Cancer and Nutrition (EPIC), with Lynnette Fernandez-Cuesta</p>
+      </Entry>
+      <Entry title="Member, Scientific Committee" period="2016–present">
+        <p><a href="https://www.netmeso.fr/netmeso/mesopath-et-mesobank">MESOBANK</a>, the French national mesothelioma biobank</p>
+      </Entry>
+      <Entry title="Member, Lung NET Task Force" period="2021–present"><p>European Neuroendocrine Tumor Society</p></Entry>
+    </ul>
+  </section>
+  <section class="split strip" id="teaching">
+    <h2>Teaching &amp; supervision</h2>
+    <div>
+      <p>Nicolas Alcala and I organise the annual <a href={profile.course}>Medical Genomics course</a> for IARC researchers and students from INSA Lyon and the Lyon CanBioS doctoral programme. We teach genomics, epigenomics and AI through lectures, practical sessions and <a href={profile.course+'/wiki/Project-4'}>short research projects</a>.</p>
+      <p>Five doctoral students I helped supervise in France completed their PhDs between 2019 and 2026.</p>
+    </div>
+  </section>
+  <section class="split strip" id="education">
+    <h2>Education</h2>
+    <ol class="records">
+      <Entry title="PhD in Population Genetics and Evolution" period="2004–2007">
+        <p>University of Grenoble, France</p>
+        <p class="detail">I developed the model behind <a href={paperUrl(doi.bayescan)}>BayeScan</a>, a Bayesian method for detecting loci under selection.</p>
+        <div class="links"><a href="https://theses.hal.science/tel-00216192/">Doctoral thesis <Arrow up/></a></div>
+      </Entry>
+      <Entry title="MSc in Computer Science and Applied Mathematics" period="2001–2004">
+        <p>Grenoble INP – Ensimag, France. Specialisation in bioinformatics.</p>
+      </Entry>
+    </ol>
+  </section>
+</Layout>
+<style>
+  .overview { display:grid; grid-template-columns:minmax(0, 68ch) 1fr; gap:5%; align-items:start }
+  .overview .links, #positions .links { flex-direction:column; gap:.68rem; align-items:flex-start }
+  .overview .links { border-left:1px solid var(--line); padding-left:2rem }
+  .overview .links a, #positions .links a { white-space:nowrap }
+  @media(max-width:60rem) {
+    .overview { display:block }
+    .overview .links, #positions .links { flex-direction:row; gap:.5rem 1.4rem; border:0; padding:0 }
+  }
+  nav.links { font-size:1rem; gap:.65rem 1.65rem; margin-top:1.55rem }
+  nav.links a { text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.32em; color:var(--ink) }
+  nav.links a:hover { color:var(--accent); text-decoration-color:currentColor }
+  .grants > h3 { font:620 1.18rem/1.2 var(--sans); color:var(--accent); letter-spacing:-.03em; margin-bottom:1.35rem }
+  .grants > h3:not(:first-child) { margin-top:2.45rem }
+  .amount { white-space:nowrap; font-variant-numeric:tabular-nums }
+  #education .links { margin-top:.56rem }
+</style>

@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import Photographs from '../components/Photographs.astro';
+import {profile, researchProfiles} from '../data/profile';
+import {doi, paperUrl} from '../data/links';
+---
+<Layout>
+  <div class="banner">
+    <img class="backdrop" src="/images/ccg-background.png" width="1584" height="396" alt=""/>
+    <section class="identity wrap" aria-labelledby="name">
+      <img class="portrait" src="/images/matthieu-foll.webp" fetchpriority="high" width="1000" height="1250" alt="Matthieu Foll"/>
+      <div class="name">
+        <h1 id="name">Matthieu Foll</h1>
+        <p class="role">Computational biologist and Team Leader</p>
+        <p class="affiliation"><a href={profile.iarc}>International Agency for Research on Cancer</a><br/>Lyon, France</p>
+      </div>
+      <div class="connect">
+        <a href={'mailto:'+profile.email}>Email <Arrow up/></a>
+        {researchProfiles.map(([name, href]) => <a href={href}>{name} <Arrow up/></a>)}
+      </div>
+    </section>
+  </div>
+  <div class="profile wrap">
+    <article>
+      <p>I co-lead the <a href={profile.team}>Computational Cancer Genomics team</a> at IARC with Lynnette Fernandez-Cuesta and Nicolas Alcala. I lead our work on computational pathology methods and coordinate bioinformatics across the Agency.</p>
+      <p>I trained in applied mathematics and computer science in Grenoble. During my PhD in population genetics, I developed the Bayesian model behind <a href="/resources/#bayescan">BayeScan</a> to detect natural selection. We later extended it to study <a href={paperUrl(doi.altitude)}>adaptation to high altitude in the Andes and Tibet</a>.</p>
+      <p>I moved from Lausanne to Lyon in 2014 to join IARC, where I led the development of <a href="/resources/#needlestack">Needlestack</a>, open-source software for distinguishing low-frequency mutations from sequencing errors.</p>
+      <p>Lynnette and I started Rare Cancers Genomics in 2015. We compare the histology of thoracic tumours with their genomic, transcriptomic and DNA methylation profiles. In <a href={paperUrl(doi.meso)}>pleural mesothelioma</a>, histological type explained at most 10% of the molecular variation between patients.</p>
+      <p>I’m particularly interested in using AI to find morphological differences that current classifications miss. In our study of <a href={paperUrl(doi.lung)}>lung neuroendocrine tumours</a>, we worked with six pathologists to interpret the patterns our model found on tissue slides. Spindle-shaped tumour cells, for example, were more common in the Ca A1 molecular group.</p>
+      <a class="go" href="/career/">Full career <Arrow/></a>
+    </article>
+    <Photographs/>
+  </div>
+</Layout>
+<style>
+  .banner { position:relative; isolation:isolate; background:var(--pale) }
+  .backdrop {
+    position:absolute; inset:0 0 0 auto; z-index:-1;
+    width:100%; height:100%; object-fit:cover; object-position:right center;
+    mask-image:linear-gradient(to right,transparent 35%,#0002 52%,black 89%);
+  }
+  .identity {
+    display:grid; grid-template-columns:clamp(8.5rem,12.6vw,10rem) 1fr;
+    column-gap:clamp(1.7rem,3vw,2.6rem); align-content:center;
+    padding-block:clamp(2rem,3vw,2.7rem);
+  }
+  .portrait { grid-row:1 / 3; align-self:center; width:100% }
+  .name { align-self:end }
+  h1 { font-size:clamp(2.3rem,4.1vw,3.04rem); font-weight:650; line-height:1.08; letter-spacing:-.022em; word-spacing:.035em }
+  .role { color:var(--accent); margin-top:.54rem; font:590 clamp(1.06rem,1.58vw,1.22rem)/1.3 var(--sans); letter-spacing:-.013em }
+  .affiliation { margin-top:.32rem; font-size:clamp(.97rem,1.35vw,1.05rem); line-height:1.4 }
+  .affiliation a { color:inherit }
+  .connect { align-self:start; display:flex; flex-wrap:wrap; gap:.3rem clamp(1.1rem,2vw,2rem); margin-top:1.25rem }
+  .connect a { color:var(--accent); font:595 .97rem/1.55 var(--sans); text-decoration:none; white-space:nowrap }
+  .connect a:hover { color:var(--hover); text-decoration:underline }
+  .connect :global(svg) { font-size:.91em }
+  .profile { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:start; gap:5.5%; padding-block:clamp(1.95rem,3vw,2.7rem) }
+  article { font-size:1.055rem; line-height:1.53; letter-spacing:-.006em }
+  article p:first-child { font-size:1.15em; line-height:1.43; font-weight:510; letter-spacing:-.017em }
+  .go { display:inline-block; margin-top:1.3rem }
+  @media(max-width:65rem) {
+    .profile { gap:4.7% }
+    .backdrop { mask-image:linear-gradient(to right,transparent 52%,black 96%) }
+    article { font-size:1rem }
+  }
+  @media(max-width:52rem) {
+    .profile { display:flex; flex-direction:column; gap:2rem; max-width:39rem }
+    .identity { grid-template-columns:8rem 1fr; column-gap:1.35rem }
+    .connect { margin-top:.88rem }
+    .connect a { font-size:.95rem }
+    .backdrop { mask-image:linear-gradient(to right,transparent 64%,#000a) }
+  }
+  @media(max-width:40rem) {
+    .identity { grid-template-columns:26% 1fr; gap:1.1rem 5%; align-items:center; padding-block:1.55rem 1.35rem }
+    .portrait { grid-row:1 }
+    .name { align-self:center }
+    h1 { font-size:clamp(1.73rem,7.45vw,2.6rem) }
+    .role { font-size:clamp(1rem,4.2vw,1.2rem); margin-top:.35rem; line-height:1.17 }
+    .affiliation { font-size:clamp(.86rem,3.58vw,1rem); line-height:1.27; margin-top:.5rem }
+    .connect { grid-column:1 / -1; margin:0; justify-content:space-between; gap:.35rem }
+    .connect a { font-size:clamp(.83rem,3.8vw,1rem); padding-block:.17rem }
+    .backdrop { mask-image:linear-gradient(50deg,transparent 55%,#0007 100%) }
+  }
+  @media(max-width:27rem) {
+    .connect :global(svg) { display:none }
+  }
+  @media print {
+    .backdrop { display:none }
+    .banner,.role,.connect a { color:var(--ink); background:transparent }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import Arrow from './Arrow.astro';
+import {profile} from '../data/profile';
+import {doi, paperUrl} from '../data/links';
+---
+<section class="album" aria-label="Photographs">
+  <div class="photos" aria-live="polite" aria-atomic="true">
+    <figure>
+      <img src="/images/2025-10-img-4426.jpg" width="2000" height="1333" alt="The team gathered around a long table in Lyon"/>
+      <figcaption>
+        <span>Lyon · October 2025</span>
+        Out with the team, ten years after we started Rare Cancers Genomics.
+      </figcaption>
+    </figure>
+    <figure hidden>
+      <img loading="lazy" src="/images/2024-12-course-2024.jpg" width="1776" height="1214" alt="A group of course participants at IARC"/>
+      <figcaption>
+        <span>Lyon · December 2024</span>
+        We brought our <a href={profile.course}>Medical Genomics course</a> to IARC. The students presented their projects at the end of the week.
+      </figcaption>
+    </figure>
+    <figure hidden>
+      <img loading="lazy" src="/images/2023-06-imig-meso-matthieu-ok.jpg" width="2000" height="1212" alt="Matthieu on stage, showing a slide about variation within a tumour"/>
+      <figcaption>
+        <span>Lille · June 2023</span>
+        Presenting our <a href={paperUrl(doi.meso)}>mesothelioma research</a> at the iMig meeting. How much does a tumour vary from one region to the next?
+      </figcaption>
+    </figure>
+    <figure hidden>
+      <img loading="lazy" src="/images/2023-04-photo-enets-3-resized.jpg" width="2000" height="1824" alt="Matthieu at the lectern with the opening slide of his lungNENomics talk"/>
+      <figcaption>
+        <span>Vienna · March 2023</span>
+        Presenting <a href={profile.lungTeam}>lungNENomics</a> at the European Neuroendocrine Tumor Society conference.
+      </figcaption>
+    </figure>
+  </div>
+  <div class="controls" hidden>
+    <span class="counter"></span>
+    <button type="button" aria-label="Previous photograph"><Arrow/></button>
+    <button type="button" aria-label="Next photograph"><Arrow/></button>
+  </div>
+</section>
+<script is:inline>
+  {
+    const photos = document.querySelectorAll('.photos figure');
+    const controls = document.querySelector('.album .controls');
+    const [prev,next] = controls.querySelectorAll('button');
+    let current = 0;
+    function show(i) {
+      photos[current].hidden = true;
+      current = (i + photos.length) % photos.length;
+      photos[current].hidden = false;
+      controls.querySelector('.counter').textContent = (current + 1) + ' / ' + photos.length;
+    }
+    prev.onclick = () => show(current - 1);
+    next.onclick = () => show(current + 1);
+    show(0);
+    controls.hidden = false;
+  }
+</script>
+<style>
+  .album { width:100%; align-self:start; margin-top:.4rem; position:relative }
+  img { width:100%; aspect-ratio:3/2; object-fit:cover; background:var(--pale) }
+  figcaption { margin-top:.4rem; font:440 .98rem/1.44 var(--sans); letter-spacing:-.012em; text-wrap:pretty }
+  figcaption span { display:flex; align-items:center; font:510 .87rem/1.35 var(--sans); color:var(--soft); min-height:2.75rem; letter-spacing:0; margin-bottom:.7rem; border-bottom:1px solid var(--line); padding-right:8.5rem }
+  .controls { display:flex; align-items:center; position:absolute; top:0; right:0; margin-top:calc(100% * 2/3 + .4rem) }
+  .counter { font:510 .86rem var(--sans); font-variant-numeric:tabular-nums; color:var(--soft); padding-right:.3rem }
+  button { display:grid; place-items:center; width:2.55rem; height:2.7rem; background:none; border:none; font-size:1.52rem; padding:0 }
+  button:hover { color:var(--accent); background:var(--pale) }
+  button:first-of-type :global(svg) { transform:rotate(180deg) }
+  @media(max-width:52rem) {
+    .album { margin:0 }
+  }
+  @media print { .controls { display:none } }
+</style>

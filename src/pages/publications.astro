@@ -1,0 +1,284 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import Copy from '../components/Copy.astro';
+import papers from '../data/publications.json';
+import {profile} from '../data/profile';
+import {related,paperUrl,aliases,repositories,preprintLinks} from '../data/links';
+
+const years = [...new Set(papers.map(p => p.year))];
+type Paper = typeof papers[number];
+const peerReviewed = (p:Paper) => !p.journal.includes('preprint');
+const published = papers.filter(peerReviewed);
+const preprints = papers.length - published.length;
+const first = (p:Paper) => p.roles.some(role=>role==='first'||role==='co_first');
+const senior = (p:Paper) => p.roles.some(role=>['last','co_last','corresponding','co_corresponding'].includes(role));
+const roleNames:Record<string,string> = {
+  first:'first', co_first:'co-first', last:'last', co_last:'co-last',
+  corresponding:'corresponding', co_corresponding:'co-corresponding',
+};
+const roleText = (p:Paper) => p.roles.map(role=>roleNames[role]).join(' & ')+' author';
+const accessUrl = (p:Paper) => p.access==='publisher' ? paperUrl(p.doi)
+  : p.access==='repository' ? repositories[p.doi] : 'https://pmc.ncbi.nlm.nih.gov/articles/'+p.access+'/';
+const highlights = [
+  ['first','First or co-first',published.filter(first).length],
+  ['senior','Senior author',published.filter(senior).length],
+  ['open','Open access',published.filter(p=>p.access).length],
+] as const;
+const cited = published.filter(p=>p.threshold);
+const gold = cited.filter(p=>p.threshold===50);
+const selected = papers.filter(p=>p.selected).length;
+const resources = papers.filter(p=>related[p.doi]?.some(([name])=>name!=='Correction'));
+const shortNames:Record<string,string> = {
+  'Clinical cancer research : an official journal of the American Association for Cancer Research': 'Clinical Cancer Research',
+  'Journal of clinical oncology : official journal of the American Society of Clinical Oncology': 'Journal of Clinical Oncology',
+  'American Society of Clinical Oncology educational book. American Society of Clinical Oncology. Annual Meeting': 'ASCO Educational Book',
+  'Evolution; international journal of organic evolution': 'Evolution',
+  'International journal of cancer': 'International Journal of Cancer',
+  'Journal of translational medicine': 'Journal of Translational Medicine',
+  'PloS one': 'PLOS ONE',
+};
+const journal = (p:Paper)=>shortNames[p.journal]||p.journal;
+const citation = (p:Paper)=>[p.byline.replace(/\.$/,'')+'.', p.title.replace(/\.$/,'')+'.',journal(p), '('+p.year+').',paperUrl(p.doi)].join(' ');
+---
+<Layout title="Publications" description="Browse publications by Matthieu Foll. Search for a paper or co-author, copy a short citation and find related software and datasets.">
+  <header class="intro">
+    <h1>Publications</h1>
+    <p>{published.length} peer-reviewed publications and {preprints} {preprints===1 ? 'preprint' : 'preprints'} as of December 2026.</p>
+    <details class="impact" id="metrics">
+      <summary>h-index <strong>47</strong> · Mean RCR <strong>3.62</strong> (Dec 2026)</summary>
+      <p>On 27 December 2026, Google Scholar reported 17,125 citations and an h-index of 47. The mean Relative Citation Ratio (RCR) was 3.62 across the 81 papers with a score in <a href="https://icite.od.nih.gov/">NIH iCite</a>.</p>
+      <p>I was first or co-first author on {published.filter(first).length} papers and senior author on {published.filter(senior).length}. Senior roles include last, co-last and corresponding authorship. Four papers count in both groups.</p>
+      <p>Of the 88 papers with Google Scholar citation counts on that date, {cited.length} averaged more than 20 citations a year, including {gold.length} above 50. The average covers the time since publication, with a minimum of one year.</p>
+      <p>Open access links lead to free copies from publishers, repositories or authors. Some are accepted manuscripts. The filters for authorship, access and citations cover peer-reviewed publications only.</p>
+    </details>
+    <div class="links"><a href={profile.scholar}>Google Scholar <Arrow up/></a><a href={profile.ncbi}>NCBI Bibliography <Arrow up/></a><a href={profile.orcid}>ORCID <Arrow up/></a><a href={profile.scopus}>Scopus <Arrow up/></a><a href={profile.wos}>Web of Science <Arrow up/></a></div>
+  </header>
+  <div class="filters" hidden>
+    <div class="topline">
+      <div class="types" role="group" aria-label="Publication selection">
+        <button type="button" data-mode="all" aria-pressed="true">All <span>{papers.length}</span></button>
+        <button type="button" data-mode="selected" aria-pressed="false">CV selection <span>{selected}</span></button>
+        <button type="button" data-mode="resources" aria-pressed="false">With code or data <span>{resources.length}</span></button>
+      </div>
+      <div class="search">
+        <label for="find" class="sr">Search publications</label>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="20" height="20"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/></svg>
+        <input type="search" id="find" autocomplete="off" placeholder="Title, author, DOI…" />
+        <label for="year" class="sr">Year of publication</label>
+        <select id="year"><option value="">All years</option>{years.map(year=><option>{year}</option>)}</select>
+      </div>
+    </div>
+    <div class="refine" role="group" aria-label="Filter peer-reviewed publications">
+      {highlights.map(([key,label,count])=>(
+        <label><input type="checkbox" name={key}/>{label} <span>{count}</span></label>
+      ))}
+      <div class="rates" role="group" aria-label="Average citations per year">
+        Citations/year
+        {[[20,cited.length],[50,gold.length]].map(([rate,count])=>(
+          <button type="button" value={rate} aria-pressed="false">
+            &gt;{rate}<span class="sr"> citations per year</span> <span>({count}<span class="sr"> papers</span>)</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="statusline"><span aria-live="polite" role="status"></span><button hidden class="clear" type="button">Clear filters</button></div>
+  </div>
+  <div class="years">
+    {years.map(year => <section id={'year-'+year} data-year={year}>
+      <h2>{year}</h2>
+      <ol>{papers.filter(p=>p.year===year).map(p=>(
+        <li id={'doi-'+p.doi.toLowerCase().replace(/[^a-z0-9]+/g,'-')} data-selected={String(p.selected)} data-resources={String(resources.includes(p))}
+          data-first={String(peerReviewed(p)&&first(p))} data-senior={String(peerReviewed(p)&&senior(p))}
+          data-open={String(!!p.access)} data-rate={p.threshold||0}
+          data-search={[p.doi,p.pmid,p.year,p.journal,aliases[p.doi],p.authors.join(' ')].join(' ')}>
+          <div class="meta">
+            <span>{p.byline}</span>
+            <span class:list={['journal',{preprint:!peerReviewed(p)}]}>{journal(p)}</span>
+            {p.roles.length>0 && <span class="role">M. Foll · {roleText(p)}</span>}
+            {p.threshold && <span class:list={['cited',{gold:p.threshold===50}]} title="Google Scholar, 27 December 2026">
+              {p.citations?.toLocaleString('en-GB')} citations · &gt;{p.threshold}/year
+            </span>}
+          </div>
+          <h3><a href={paperUrl(p.doi)}>{p.title} <Arrow up/></a></h3>
+          <div class="links">
+            {p.access && <a class="open" href={accessUrl(p)}><svg aria-hidden="true" width="14" height="16" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12.5 10V5a4 4 0 0 0-8 0"/><circle cx="8" cy="12.5" r="5.5"/><circle cx="8" cy="12.5" r="1.3" stroke="none" fill="currentColor"/></svg>Open access</a>}
+            {preprintLinks[p.doi] && <a href={preprintLinks[p.doi]}>Preprint <Arrow up/></a>}
+            {related[p.doi]?.map(([name,href])=><a href={href}>{name} <Arrow up={href.startsWith('http')}/></a>)}
+            {p.pmid && <a class="source" href={'https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/'}>PubMed</a>}
+            <a class="source" href={paperUrl(p.doi)}>DOI</a>
+            <Copy label="Copy citation" value={citation(p)}/>
+          </div>
+        </li>
+      ))}</ol>
+    </section>)}
+  </div>
+  <p class="caption asof">Citations use shortened author lists. Follow a title for the complete author credits and publication record.</p>
+</Layout>
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters')!;
+  const input = document.querySelector<HTMLInputElement>('#find')!;
+  const year = document.querySelector<HTMLSelectElement>('#year')!;
+  const checks = [...filters.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+  const rates = filters.querySelectorAll<HTMLButtonElement>('.rates button');
+  let rate = '';
+  const modes = filters.querySelectorAll<HTMLButtonElement>('button[data-mode]');
+  const clear=filters.querySelector<HTMLButtonElement>('.clear')!;
+  const status=filters.querySelector('[role=status]')!;
+  const normal=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const books = [...document.querySelectorAll<HTMLElement>('[data-year]')].map(section=>({
+    section, entries:[...section.querySelectorAll<HTMLLIElement>('li')].map(el=>({
+      el, index:normal(el.dataset.search+' '+el.querySelector('h3')!.textContent+' '+el.querySelector('.meta')!.textContent+' '+el.querySelector('.links')!.textContent)
+    }))
+  }));
+  function filter(updateUrl=true) {
+    const mode=filters.querySelector<HTMLElement>('[data-mode][aria-pressed=true]')!.dataset.mode!;
+    for(const button of rates)button.setAttribute('aria-pressed',String(button.value===rate));
+    const terms=normal(input.value.trim())
+      .replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/,'')
+      .replace(/^https?:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?$/, '$1')
+      .split(/\s+/);
+    const flags=checks.filter(check=>check.checked).map(check=>check.name);
+    let count=0;
+    for(const {section,entries} of books) {
+      let matches=0;
+      for(const {el,index} of entries) {
+        const keep=(!year.value||year.value===section.dataset.year)
+          && (mode==='all'||el.dataset[mode]==='true')
+          && flags.every(key=>el.dataset[key]==='true')
+          && Number(el.dataset.rate)>=Number(rate)
+          && terms.every(t=>index.includes(t));
+        el.hidden=!keep;
+        if(keep) matches++;
+      }
+      section.hidden=matches===0;
+      count+=matches;
+    }
+    const active=input.value.trim()||year.value||mode!=='all'||flags.length||rate;
+    clear.hidden=!active;
+    status.textContent=active ? (count ? count+' matching '+(count===1?'entry':'entries') : 'No matches. Try removing a filter.') : '';
+    if (updateUrl && location.protocol !== 'file:') {
+      const current=new URL(location.href);
+      current.search='';
+      current.hash='';
+      if(input.value.trim())current.searchParams.set('q',input.value.trim());
+      if(year.value) current.searchParams.set('year',year.value);
+      if(mode!=='all') current.searchParams.set('show',mode);
+      for(const key of flags)current.searchParams.set(key,'1');
+      if(rate)current.searchParams.set('rate',rate);
+      history.replaceState(null,'',current);
+    }
+  }
+  function select(mode:string) {
+    for(const button of modes)button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+  }
+  const query=new URLSearchParams(location.search);
+  input.value=query.get('q')||'';
+  year.value=query.get('year')||'';
+  if(year.selectedIndex<0)year.selectedIndex=0;
+  for(const check of checks)check.checked=query.get(check.name)==='1';
+  rate=[...rates].find(button=>button.value===query.get('rate'))?.value||'';
+  const start=query.get('show');
+  if(start && ['resources','selected'].includes(start))select(start);
+  filters.hidden=false;
+  filter(false);
+  input.addEventListener('input',()=>filter());
+  for(const control of [year,...checks])control.addEventListener('change',()=>filter());
+  for(const button of rates)button.addEventListener('click',()=>{
+    rate=rate===button.value ? '' : button.value;
+    filter();
+  });
+  for(const button of modes)button.addEventListener('click',()=>{
+    select(button.dataset.mode!);
+    filter();
+  });
+  clear.addEventListener('click',()=>{
+    input.value=year.value=rate='';
+    for(const check of checks)check.checked=false;
+    select('all');
+    filter();
+    input.focus();
+  });
+</script>
+<style>
+  .intro p { max-width:65ch }
+  .impact { margin-top:.6rem }
+  .impact summary { width:fit-content; color:var(--accent); font-weight:550; padding-block:.22rem; text-wrap:balance }
+  .impact summary:hover { text-decoration:underline; text-underline-offset:.2em }
+  .impact p { margin-top:.6rem; font-size:1rem }
+  .topline,.types,.search,.statusline { display:flex; flex-wrap:wrap; align-items:center; gap:1.55rem }
+  .topline { justify-content:space-between }
+  .refine { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1.55rem; margin-top:.8rem; padding-bottom:.95rem; border-bottom:1px solid var(--ink); font-size:.95rem }
+  .refine label { display:flex; align-items:center; gap:.42rem; padding-block:.32rem; cursor:pointer }
+  .refine input { margin:0; width:1rem; height:1rem; accent-color:var(--accent); cursor:pointer }
+  .refine span { color:var(--soft); font-size:.84rem; font-variant-numeric:tabular-nums }
+  .refine label:has(:checked) { color:var(--accent); font-weight:620 }
+  .rates { display:flex; align-items:center; gap:1.05rem; margin-left:auto }
+  .rates button { border:0; border-left:3px solid #427bb2; padding:0 .45rem; line-height:1.4; background:transparent; color:var(--hover); font-weight:630 }
+  .rates button[value="50"] { color:#745112; border-color:#b58823 }
+  .rates button span { font-weight:450 }
+  .rates button:hover,.rates button[aria-pressed=true] { text-decoration:underline; text-underline-offset:.32rem; text-decoration-thickness:2px }
+  .rates button[aria-pressed=true] { background:var(--pale) }
+  .types button,.statusline button { border:0; background:none; padding:.45rem 0; color:var(--soft); font-weight:530; letter-spacing:-.018em; font-size:1rem }
+  .types button span { font:400 .78rem var(--sans); margin-left:.15rem }
+  .types button[aria-pressed=true] { color:var(--accent); text-decoration:underline; text-underline-offset:.55em; text-decoration-thickness:2px }
+  .types button:hover,.statusline button { color:var(--accent); text-decoration:underline }
+  .statusline { color:var(--soft); margin-top:.7rem; font-size:1rem; gap:.3rem 1rem }
+  .search { flex-wrap:nowrap; gap:0; font-size:1rem; position:relative }
+  .search svg { position:absolute; left:.85rem; color:var(--soft); pointer-events:none }
+  .search :is(input,select) { padding:.65rem .85rem; background:var(--bg); border:1px solid var(--soft); height:2.9rem; min-width:0 }
+  .search input { padding-left:2.65rem; width:19rem; flex:1 }
+  input::placeholder { color:var(--soft); opacity:1 }
+  .search select { border-left:none; padding-right:1.25rem; cursor:pointer }
+  section { display:grid; grid-template-columns: minmax(6rem,.27fr) 1fr; gap:2.5rem; border-top:1px solid var(--ink) }
+  section:first-child { border-top:0 }
+  h2 { font-size:1.44rem; color:var(--ink); margin-top:1.4rem; align-self:start }
+  ol { padding:0; list-style:none }
+  li { padding-block:1.42rem; max-width:53.5rem }
+  li+li:not([hidden]) { border-top:1px solid var(--line) }
+  li:target { background:var(--pale); outline:.5rem solid var(--pale) }
+  h3 { font-size:clamp(1.06rem,1.7vw,1.22rem); margin-block:.4rem .72rem; text-wrap:pretty; letter-spacing:-.023em; line-height:1.25 }
+  h3 a { text-decoration:none; color:var(--ink) }
+  h3 a:hover { color:var(--accent); text-decoration:underline; text-decoration-thickness:1px }
+  h3 :global(.arrow) { color:var(--accent); font-size:.75em }
+  .meta { font-size:.975rem; color:var(--soft); display:flex; flex-wrap:wrap; gap:.3rem 1.15rem; align-items:center; line-height:1.35 }
+  .meta .role { color:var(--accent); font-weight:560; font-size:.93em }
+  .meta .cited { font-size:.92em; font-weight:630; color:var(--hover); border-left:3px solid #427bb2; padding-left:.55rem }
+  .meta .gold { color:#745112; border-color:#b58823 }
+  .links .open { display:inline-flex; gap:.3rem; align-items:center }
+  .meta span:first-child { font-weight:590; color:var(--ink) }
+  .journal { font-style:italic }
+  .preprint { color:var(--hover); font-weight:550 }
+  .links { gap:.63rem 1.25rem; font-size:.945rem }
+  .links .source,.links :global(button.copy) { color:var(--soft); font-weight:480 }
+  .links .source:hover,.links :global(button.copy:hover) { color:var(--accent) }
+  .asof { border-top:1px solid var(--line); padding-block:1.35rem 2.8rem }
+  @media(max-width:62rem) {
+    .search { flex:1 0 100%; min-width:0; max-width:100% }
+    .search input { width:0 }
+    .search select { flex:none }
+    .topline { gap:.9rem }
+  }
+  @media(max-width:48rem) {
+    section { display:block }
+    .types { gap:.5rem 1.25rem }
+    .refine { gap:.28rem 1.05rem; font-size:.91rem }
+    .rates { width:100%; margin:.25rem 0 0; gap:1.15rem }
+    .rates button { padding-block:.2rem }
+    .types button { font-size:.96rem }
+    .meta { font-size:.9rem }
+    li { padding-block:1.4rem }
+    .links { gap:.5rem 1rem; font-size:.9rem }
+  }
+  @media(max-width:29rem) {
+    .types { gap:.5rem .85rem; justify-content:space-between; width:100% }
+    .types button { font-size:clamp(.8rem,3.55vw,1rem) }
+    .types button span { margin-left:0; font-size:.69rem }
+    .refine { font-size:clamp(.81rem,3.75vw,.94rem); gap:.26rem .9rem }
+    .refine label { gap:.28rem }
+    .rates { gap:.8rem }
+    .search :is(input,select) { font-size:1rem; padding-right:.25rem }
+    .search input { padding-left:2rem }
+    .search svg { left:.45rem }
+  }
+</style>

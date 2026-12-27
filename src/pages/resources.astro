@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import {profile} from '../data/profile';
+import {tools,data,doi,paperUrl} from '../data/links';
+---
+<Layout title="Software & data" description="Explore tissue images and molecular data, reuse lungNENomics and MESOMICS resources, and download Needlestack, BayeScan and other research software.">
+  <header class="intro">
+    <h1>Software &amp; data</h1>
+    <nav class="links" aria-label="On this page">
+      <a href="#software">Software</a><a href="#slides">Tissue images</a><a href="#lung">lungNENomics</a><a href="#meso">MESOMICS</a>
+    </nav>
+  </header>
+  <section class="strip split" id="software">
+    <div><h2>Research software</h2><div class="links"><a href={profile.github}>My GitHub <Arrow up/></a><a href="https://rarecancersgenomics.com/tools/">CCG tools <Arrow up/></a></div></div>
+    <ul>
+      <li id="needlestack"><h3><a href={tools.needlestack}>Needlestack <Arrow up/></a></h3>
+        <p>I started Needlestack and led its development. To detect low-frequency mutations, it estimates the error rate for each substitution at each genomic position across a batch of samples.</p>
+        <div class="links"><a href={paperUrl(doi.needle)}>Paper <Arrow up/></a></div></li>
+      <li><h3><a href={tools.pipelines}>IARC Nextflow pipelines <Arrow up/></a></h3>
+        <p>I set up the project in 2014 and supervise the developers. Our workflows cover whole-genome sequencing, RNA sequencing and DNA methylation analysis.</p></li>
+      <li><h3><a href={tools.halo}>HaloAE <Arrow up/></a></h3>
+        <p>I co-founded the project and supervised development of this transformer autoencoder for anomaly detection and localisation in images.</p>
+        <div class="links"><a href={paperUrl(doi.halo)}>Conference paper <Arrow up/></a></div></li>
+      <li id="bayescan"><h3><a href={tools.bayescan}>BayeScan <Arrow up/></a> and <a href={tools.wfabc}>WFABC <Arrow up/></a></h3>
+        <p>I wrote both programs while working in population genetics. BayeScan identifies candidate loci under selection across populations. WFABC estimates selection coefficients from changes in allele frequencies over time.</p>
+        <p class="versions">For new analyses use <a href={tools.bayescan}>BayeScan 2.3 or later</a>. Rerun analyses made before 2.2, and any analysis of binary dominant markers made before 2.3. For <a href={tools.hierarchical}>hierarchical BayeScan</a>, use 1.1 or later.</p>
+        <div class="links"><a href={paperUrl(doi.bayescan)}>BayeScan paper <Arrow up/></a><a href={paperUrl(doi.wfabc)}>WFABC paper <Arrow up/></a></div></li>
+      <li><h3><a href={tools.pacmos}>PACMOS <Arrow up/></a></h3>
+        <p>Lipika Kalson developed this R package to project new samples into a reference multi-omics factor analysis model and examine their group membership.</p>
+        <div class="links"><a href={paperUrl(doi.pacmos)}>Preprint <Arrow up/></a></div></li>
+    </ul>
+  </section>
+  <section class="strip split" id="slides">
+    <div><p class="label">Computational pathology</p><h2>Tissue images and molecular data</h2></div>
+    <div>
+      <p>I maintain the <strong>Tumour Histology and Multi-omics Explorer</strong>. It identifies cases in The Cancer Genome Atlas with both RNA sequencing and DNA methylation data. Links to the corresponding tumour slides require separate verification. For spatial studies, the explorer describes how each image relates to the tissue section that was assayed.</p>
+      <div class="links"><a href={tools.viewer}>Open the explorer <Arrow up/></a><a href={tools.viewerCode}>Source code <Arrow up/></a></div>
+    </div>
+  </section>
+  <section class="strip split" id="lung">
+    <div><p class="label">Lung neuroendocrine tumours</p><h2>lungNENomics</h2><div class="links"><a href={profile.lungTeam}>CCG project <Arrow up/></a></div><p class="caption">Choose the <a href="https://rarecancersgenomics.com/datasets/">CCG access agreement</a> for the study you need and apply through the European Genome-phenome Archive (EGA).</p></div>
+    <div>
+      <p>Our <a href={paperUrl(doi.lung)}>2026 classification study</a> combined data on 319 tumours from several sources, including our <a href={paperUrl(doi.alcala)}>2019 pulmonary carcinoid study</a>. Check the sample identifiers before combining datasets.</p>
+      <dl>
+        <dt>Controlled access</dt>
+        <dd><a href={data.lnet2019}>2019 · EGAS00001003699</a> · Genomes, exomes, RNA and DNA methylation</dd>
+        <dd><a href={data.lnetSeq}>2026 · EGAS00001005979</a> · Genomes, RNA, DNA methylation and germline variants</dd>
+        <dt>Public data and code · 2019–2020</dt>
+        <dd>We combined gene expression data from six studies to build a <a href={paperUrl(doi.lungMap)}>molecular map of lung neuroendocrine neoplasms</a>.</dd>
+        <dd><a href={data.lungMap}>Processed data and R code on GigaDB</a> · <a href={tools.lungNotebook}>Analysis notebook</a> · <a href={tools.drMetrics}>DRMetrics</a></dd>
+        <dt>Public data and code · 2026</dt>
+        <dd>The <a href={paperUrl(doi.lungData)}>data paper</a> describes 294 tumour samples from 201 participants. We sampled several regions of the same tumour in 41 participants.</dd>
+        <dd><a href={data.lnet}>Processed molecular data on Zenodo</a></dd>
+        <dd><a href={data.lnetImages}>Whole-slide images · S-BIAD3143</a></dd>
+        <dd><a href={data.lnetSpatial}>Spatial transcriptomics · E-MTAB-17055</a></dd>
+        <dd><a href={tools.lung}>Study scripts</a> · <a href={tools.wsi}>Slide preprocessing</a> · <a href={tools.barlow}>Barlow Twins training</a></dd>
+      </dl>
+    </div>
+  </section>
+  <section class="strip split" id="meso">
+    <div><p class="label">Pleural mesothelioma</p><h2>MESOMICS</h2><div class="links"><a href={paperUrl(doi.mesoMap)}>Data paper <Arrow up/></a><a href={profile.mesoTeam}>CCG project <Arrow up/></a><a href="https://rarecancersgenomics.com/datasets/">Access agreements <Arrow up/></a></div></div>
+    <div>
+      <p>To reproduce the <a href={paperUrl(doi.meso)}>molecular map of mesothelioma</a>, start with the public data and the R notebook. The notebook covers multi-omics factor analysis and the inference of tumour archetypes.</p>
+      <dl>
+        <dt>Public data and code</dt><dd><a href={data.meso}>Processed molecular data</a> and <a href={tools.notebook}>analysis notebook</a></dd>
+        <dt>Controlled access</dt><dd><a href={data.mesoSeq}>Genomes, RNA and methylation · EGA EGAS00001004812</a></dd>
+      </dl>
+    </div>
+  </section>
+</Layout>
+<style>
+  .versions { color:var(--soft); font-size:.99rem }
+  dt { font-weight:640; margin-top:1.3rem; font-size:1rem }
+  dd { margin-top:.22rem; font-size:1.03rem }
+  .label { color:var(--hover); margin-bottom:.72rem }
+  .strip .links { font-size:.98rem; margin-top:.86rem }
+  .caption { max-width:32ch; margin-top:1rem }
+  .strip h2 { overflow-wrap:anywhere }
+  li+li { border-top:1px solid var(--line); padding-top:1.65rem; margin-top:1.65rem }
+  h3 { font:600 1.15rem/1.2 var(--sans); letter-spacing:-.02em; text-wrap:pretty; margin-bottom:.65rem }
+  h3 a { text-decoration:none }
+  h3 a:hover { text-decoration:underline }
+  h3 :global(.arrow) { font-size:.8em }
+</style>

@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import {profile, researchProfiles} from '../data/profile';
+import Arrow from '../components/Arrow.astro';
+
+interface Props { title?: string; description?: string; }
+const { title, description = 'Matthieu Foll, computational biologist and Team Leader at the International Agency for Research on Cancer in Lyon. Career, publications, research software and talks.' } = Astro.props;
+const label = title ? title + ' · Matthieu Foll' : 'Matthieu Foll · Computational biologist and Team Leader at IARC';
+const path = Astro.url.pathname;
+const url = new URL(path, Astro.site);
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Matthieu Foll',
+  url: Astro.site, image: new URL('/images/matthieu-foll.jpg', Astro.site),
+  jobTitle: 'Team Leader', worksFor: { '@type': 'Organization', name: 'International Agency for Research on Cancer', url: profile.iarc },
+  sameAs: [profile.orcid,profile.scholar,profile.github,profile.linkedin,profile.x,profile.bluesky,profile.scopus,profile.wos],
+  knowsAbout: ['Computational pathology', 'Cancer genomics', 'Population genetics'],
+};
+const pages = [['/', 'Profile'], ['/career/', 'Career'], ['/publications/', 'Publications'], ['/resources/', 'Software & data'], ['/talks/', 'Talks']];
+const footerGroups = [
+  ['Research', researchProfiles],
+  ['Social', [['LinkedIn', profile.linkedin], ['Bluesky', profile.bluesky], ['X @m_foll', profile.x]]],
+  ['Affiliations', [['CCG website', profile.team], ['CCG at IARC', profile.iarcTeam], ['IARC', profile.iarc]]],
+] as const;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{label}</title>
+    <meta name="description" content={description}/>
+    <meta name="author" content="Matthieu Foll"/>
+    <meta name="theme-color" content="#eff4f6"/>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
+    <link rel="sitemap" href="/sitemap-index.xml"/>
+    <link rel="canonical" href={url}/>
+    <meta property="og:url" content={url}/>
+    <meta property="og:title" content={label}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:type" content={path === '/' ? 'profile' : 'website'}/>
+    <meta property="og:image" content={new URL('/images/social.png', Astro.site)}/>
+    <meta property="og:image:alt" content="Matthieu Foll, computational biologist and Team Leader at IARC"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    {path === '/' && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+    <slot name="head"/>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="MF, Matthieu Foll home">MF</a>
+        <nav aria-label="Main">
+          {pages.map(([href, name]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{name}</a>)}
+        </nav>
+        <a class="cv" href={profile.cv} aria-label="Full CV (PDF)">CV (PDF) <Arrow up /></a>
+      </div>
+    </header>
+    <main id="main" class:list={{wrap: path !== '/'}}><slot/></main>
+    <footer class="wrap">
+      <div class="byline">
+        <a href="/">Matthieu Foll</a>
+        <a href={'mailto:' + profile.email}>{profile.email}</a>
+        <a href="/talks/#speaking">Speaker bio &amp; portrait</a>
+      </div>
+      {footerGroups.map(([heading, links]) => (
+        <div class="footlinks">
+          <h2>{heading}</h2>
+          {links.map(([name, href]) => <a href={href}>{name} <Arrow up/></a>)}
+        </div>
+      ))}
+    </footer>
+  </body>
+</html>

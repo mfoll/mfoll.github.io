@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  period?: string;
+  href?: string;
+  nested?: boolean;
+}
+const {title, period, href, nested} = Astro.props;
+const Heading = nested ? 'h4' : 'h3';
+---
+<li>
+  <div class="title">
+    <Heading>{href ? <a href={href}>{title}</a> : title}</Heading>
+    {period && <span class="date">{period}</span>}
+  </div>
+  <slot/>
+</li>

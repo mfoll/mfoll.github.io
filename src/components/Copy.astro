@@ -1,0 +1,36 @@
+---
+interface Props { label:string; value:string }
+const {label,value}=Astro.props;
+---
+<button type="button" class="copy" data-copy={value} hidden>{label}</button>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    if (!navigator.clipboard?.writeText) continue;
+    button.hidden=false;
+    const label=button.textContent;
+    let timer:number;
+    button.addEventListener('click',async()=>{
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        window.clearTimeout(timer);
+        button.textContent='Copied';
+        button.setAttribute('aria-live','polite');
+        timer=window.setTimeout(()=>{button.textContent=label},2000);
+      } catch {
+        // If clipboard permission is unavailable, reveal selectable text.
+        const area=document.createElement('textarea');
+        area.value=button.dataset.copy!;
+        area.readOnly=true;
+        area.setAttribute('aria-label','Select and copy');
+        area.rows=4;
+        area.style.width='100%';
+        button.replaceWith(area);
+        area.select();
+      }
+    });
+  }
+</script>
+<style>
+  .copy { padding:0; border:0; color:var(--accent); background:transparent; font:inherit; font-weight:550; letter-spacing:inherit }
+  .copy:hover { color:var(--hover); text-decoration:underline; text-underline-offset:.2em }
+</style>
