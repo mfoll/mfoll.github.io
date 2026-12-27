@@ -5,7 +5,7 @@ import Photographs from '../components/Photographs.astro';
 import {profile, researchProfiles} from '../data/profile';
 import {doi, paperUrl} from '../data/links';
 ---
-<Layout>
+<Layout description="Matthieu Foll, computational biologist and Team Leader at IARC in Lyon. Cancer genomics, computational pathology and explainable AI for tumour classification.">
   <div class="banner">
     <img class="backdrop" src="/images/ccg-background.png" width="1584" height="396" alt=""/>
     <section class="identity wrap" aria-labelledby="name">
@@ -23,7 +23,7 @@ import {doi, paperUrl} from '../data/links';
   </div>
   <div class="profile wrap">
     <article>
-      <p>I co-lead the <a href={profile.team}>Computational Cancer Genomics team</a> at IARC with Lynnette Fernandez-Cuesta and Nicolas Alcala. I lead our work on computational pathology methods and coordinate bioinformatics across the Agency.</p>
+      <p>I co-lead the <a href={profile.team}>Computational Cancer Genomics team</a> at IARC with Lynnette Fernandez-Cuesta and Nicolas Alcala. I coordinate bioinformatics across the Agency and lead our work on computational pathology methods. My research focuses on how explainable AI can improve tumour classification by linking tissue morphology to molecular profiles.</p>
       <p>I trained in applied mathematics and computer science in Grenoble. During my PhD in population genetics, I developed the Bayesian model behind <a href="/resources/#bayescan">BayeScan</a> to detect natural selection. We later extended it to study <a href={paperUrl(doi.altitude)}>adaptation to high altitude in the Andes and Tibet</a>.</p>
       <p>I moved from Lausanne to Lyon in 2014 to join IARC, where I led the development of <a href="/resources/#needlestack">Needlestack</a>, open-source software for distinguishing low-frequency mutations from sequencing errors.</p>
       <p>Lynnette and I started Rare Cancers Genomics in 2015. We compare the histology of thoracic tumours with their genomic, transcriptomic and DNA methylation profiles. In <a href={paperUrl(doi.meso)}>pleural mesothelioma</a>, histological type explained at most 10% of the molecular variation between patients.</p>
